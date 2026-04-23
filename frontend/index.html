@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Finance Chatbot</title>
+</head>
+<body>
+
+<h2>Finance Chatbot</h2>
+
+<input id="question" placeholder="Ask something..." />
+<button onclick="send()">Send</button>
+
+<p id="response"></p>
+
+<script>
+async function send() {
+  const question = document.getElementById("question").value;
+
+  console.log("Sending:", question);
+
+  const res = await fetch("http://localhost:5000/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ question })
+  });
+
+  const data = await res.json();
+
+  console.log("Response:", data);
+
+  document.getElementById("response").innerText =
+    "Answer: " + data.answer;
+}
+</script>
+
+</body>
+</html>
